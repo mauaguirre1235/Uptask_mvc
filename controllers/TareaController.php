@@ -14,6 +14,7 @@ class TareaController
 
         $proyectoId = $_GET['id'];
 
+        // si no hay un proyectoid direccionar al dashboard
         if(!$proyectoId) header('Location: /dashboard');
 
         // consultar la base de datos
