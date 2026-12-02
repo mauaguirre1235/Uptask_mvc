@@ -182,12 +182,12 @@
 
 
         try {
-            const url = 'http://localhost:3000/api/tareas';
+            const url = 'http://localhost:3000/api/tarea'; 
             const respuesta = await fetch(url, {
                 method: 'POST',
-                body: datos
+                body: datos 
             });
-
+ 
             const resultado = await respuesta.json();
             console.log(resultado);
 
@@ -214,7 +214,7 @@
             }
 
         } catch (error) {
-            console.log(error);
+            console.log(error); 
 
         } 
 
@@ -228,8 +228,34 @@
         
     }
 
-    function actuaizarTarea(tarea){
-        console.log(tarea);
+   async function actuaizarTarea(tarea){
+        const {estado, id, nombre, proyectoId} = tarea;
+
+        const datos = new FormData();
+        datos.append('id', id); 
+        datos.append('nombre', nombre);
+        datos.append('estado', estado);
+        datos.append('proyectoId', obtenerProyecto());
+
+        try { 
+            const url = 'http://localhost:3000/api/tarea/actualizar';
+
+            const respuesta = await fetch(url, {
+                method: 'POST',
+                body: datos
+            });
+
+            const resultado = await respuesta.json();
+
+            console.log(respuesta);
+
+        } catch (error) {
+            console.log(error);
+            
+        }
+        
+       
+       
     }
 
     function obtenerProyecto() {

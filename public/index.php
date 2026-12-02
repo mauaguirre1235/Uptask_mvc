@@ -28,7 +28,7 @@ $router->post('/reestablecer', [LoginController::class, 'reestablecer']);
 // Confirmacion de cuenta 
 $router->get('/mensaje', [LoginController::class, 'mensaje']);
 $router->get('/confirmar', [LoginController::class, 'confirmar']);
-
+ 
 // ZONA DE PROYECTOS 
 $router->get('/dashboard', [DashboardController::class , 'index']);
 $router->get('/crear-proyecto', [DashboardController::class , 'crear_proyecto']);
@@ -38,9 +38,9 @@ $router->get('/perfil', [DashboardController::class , 'perfil']);
 
 // API para las tareas
 $router->get('/api/tareas', [TareaController::class, 'index']);
-$router->post('/api/tareas', [TareaController::class, 'crear']);
-$router->post('/api/tareas/actualizar', [TareaController::class, 'actualizar']);
-$router->post('/api/tareas/eliminar', [TareaController::class, 'eliminar']);
+$router->post('/api/tarea', [TareaController::class, 'crear']);
+$router->post('/api/tarea/actualizar', [TareaController::class, 'actualizar']);
+$router->post('/api/tarea/eliminar', [TareaController::class, 'eliminar']);
 
 
 

@@ -50,7 +50,7 @@ class TareaController
                 return;
             
             }
-
+ 
             //echo bien , instanciar y crear la tarea
             $tarea = new Tarea($_POST);
             $tarea->proyectoId = $proyecto->id;
