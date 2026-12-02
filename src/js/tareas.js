@@ -1,6 +1,7 @@
 (function () {
 
     obtenerTareas();
+    let tareas = [];
 
 
     // boton para mostrar el modar de agregar tarea
@@ -16,10 +17,8 @@
             const respuesta = await fetch(url);
             const resultado = await respuesta.json();
 
-            const { tareas } = resultado;
-
-            mostrarTareas(tareas);
-
+            tareas = resultado.tareas;
+            mostrarTareas();
 
         } catch (error) {
             console.log(error);
@@ -31,7 +30,8 @@
         1: 'Completa'
     }
 
-    function mostrarTareas(tareas) {
+    function mostrarTareas() { 
+     limpiarTareas();
         if (tareas.length === 0) {
             const contenedorTareas = document.querySelector('#listado-tareas');
 
@@ -42,7 +42,7 @@
             return;
         }
 
-        tareas.forEach(tarea =>{
+        tareas.forEach(tarea => {
             const contenedorTarea = document.createElement('LI');
             contenedorTarea.dataset.tareaId = tarea.id;
             contenedorTarea.classList.add('tarea');
@@ -52,7 +52,7 @@
 
             const opcionesDiv = document.createElement('DIV');
             opcionesDiv.classList.add('opciones');
-            
+
             // Botones
             const btnEstadoTarea = document.createElement('BUTTON');
             btnEstadoTarea.classList.add('estado-tarea');
@@ -69,15 +69,15 @@
             opcionesDiv.appendChild(btnEliminarTarea);
 
             contenedorTarea.appendChild(nombreTarea);
-            contenedorTarea.appendChild(opcionesDiv); 
+            contenedorTarea.appendChild(opcionesDiv);
 
             const listadoTareas = document.querySelector('#listado-tareas');
             listadoTareas.appendChild(contenedorTarea);
 
-            
+
         });
 
-        
+
 
     }
 
@@ -195,8 +195,19 @@
                 const modal = document.querySelector('.modal');
                 setTimeout(() => {
                     modal.remove();
+
                 }, 3000);
 
+                // Agregar el objeto de tarea al global de tareas
+               const tareaObj = {
+                 id: String(resultado.id),
+                 nombre: tarea,
+                 estado: "0",
+                 proyectoId: resultado.proyectoId 
+               }
+
+               tareas = [...tareas, tareaObj];
+               mostrarTareas();
             }
 
         } catch (error) {
@@ -210,6 +221,16 @@
         const proyectoParams = new URLSearchParams(window.location.search);
         const proyecto = Object.fromEntries(proyectoParams.entries());
         return proyecto.id;
+    }
+
+    function limpiarTareas(){
+        const listadoTareas = document.querySelector('#listado-tareas');
+        
+        while(listadoTareas.firstChild){
+            listadoTareas.removeChild(listadoTareas.firstChild);
+        }
+
+
     }
 
 })();
