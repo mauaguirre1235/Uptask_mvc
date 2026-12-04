@@ -253,6 +253,16 @@
                 mostrarAlerta(
                     resultado.respuesta.mensaje,
                     resultado.respuesta.tipo,document.querySelector('.contenedor-nueva-tarea'));
+
+                   tareas = tareas.map(tareaMeroria => {
+                    if(tareaMeroria.id === id ){
+                        tareaMeroria.estado = estado;
+                    } 
+                    return tareaMeroria; 
+                   });
+
+                   mostrarTareas();
+                   
             }
 
         } catch (error) {
