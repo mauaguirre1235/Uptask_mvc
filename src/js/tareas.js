@@ -30,8 +30,8 @@
         1: 'Completa'
     }
 
-    function mostrarTareas() { 
-     limpiarTareas();
+    function mostrarTareas() {
+        limpiarTareas();
         if (tareas.length === 0) {
             const contenedorTareas = document.querySelector('#listado-tareas');
 
@@ -59,8 +59,8 @@
             btnEstadoTarea.classList.add(`${estados[tarea.estado].toLowerCase()}`);
             btnEstadoTarea.textContent = estados[tarea.estado];
             btnEstadoTarea.dataset.estadoTarea = tarea.estado;
-            btnEstadoTarea.ondblclick = function() {
-                cambiarEstadoTarea({...tarea});
+            btnEstadoTarea.ondblclick = function () {
+                cambiarEstadoTarea({ ...tarea });
             }
 
             const btnEliminarTarea = document.createElement('BUTTON');
@@ -182,12 +182,12 @@
 
 
         try {
-            const url = 'http://localhost:3000/api/tarea'; 
+            const url = 'http://localhost:3000/api/tarea';
             const respuesta = await fetch(url, {
                 method: 'POST',
-                body: datos 
+                body: datos
             });
- 
+
             const resultado = await respuesta.json();
             console.log(resultado);
 
@@ -202,42 +202,42 @@
                 }, 3000);
 
                 // Agregar el objeto de tarea al global de tareas
-               const tareaObj = {
-                 id: String(resultado.id),
-                 nombre: tarea,
-                 estado: "0",
-                 proyectoId: resultado.proyectoId 
-               }
+                const tareaObj = {
+                    id: String(resultado.id),
+                    nombre: tarea,
+                    estado: "0",
+                    proyectoId: resultado.proyectoId
+                }
 
-               tareas = [...tareas, tareaObj];
-               mostrarTareas();
+                tareas = [...tareas, tareaObj];
+                mostrarTareas();
             }
 
         } catch (error) {
-            console.log(error); 
+            console.log(error);
 
-        } 
+        }
 
     }
 
-    function cambiarEstadoTarea(tarea){
-        
+    function cambiarEstadoTarea(tarea) {
+
         const nuevoEstado = tarea.estado === "1" ? "0" : "1";
         tarea.estado = nuevoEstado;
         actuaizarTarea(tarea);
-        
+
     }
 
-   async function actuaizarTarea(tarea){
-        const {estado, id, nombre, proyectoId} = tarea;
+    async function actuaizarTarea(tarea) {
+        const { estado, id, nombre, proyectoId } = tarea;
 
         const datos = new FormData();
-        datos.append('id', id); 
+        datos.append('id', id);
         datos.append('nombre', nombre);
         datos.append('estado', estado);
         datos.append('proyectoId', obtenerProyecto());
 
-        try { 
+        try {
             const url = 'http://localhost:3000/api/tarea/actualizar';
 
             const respuesta = await fetch(url, {
@@ -245,17 +245,23 @@
                 body: datos
             });
 
+
+
             const resultado = await respuesta.json();
 
-            console.log(respuesta);
+            if (resultado.respuesta.tipo === 'exito') {
+                mostrarAlerta(
+                    resultado.respuesta.mensaje,
+                    resultado.respuesta.tipo,document.querySelector('.contenedor-nueva-tarea'));
+            }
 
         } catch (error) {
             console.log(error);
-            
+
         }
-        
-       
-       
+
+
+
     }
 
     function obtenerProyecto() {
@@ -264,10 +270,10 @@
         return proyecto.id;
     }
 
-    function limpiarTareas(){
+    function limpiarTareas() {
         const listadoTareas = document.querySelector('#listado-tareas');
-        
-        while(listadoTareas.firstChild){
+
+        while (listadoTareas.firstChild) {
             listadoTareas.removeChild(listadoTareas.firstChild);
         }
 

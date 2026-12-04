@@ -10,17 +10,18 @@ class TareaController
 
     public static function index()
     {
-       
+
 
         $proyectoId = $_GET['id'];
 
         // si no hay un proyectoid direccionar al dashboard
-        if(!$proyectoId) header('Location: /dashboard');
+        if (!$proyectoId)
+            header('Location: /dashboard');
 
         // consultar la base de datos
         $proyecto = Proyecto::where('url', $proyectoId);
-         session_start(); 
-        if(!$proyecto || $proyecto->propietarioId !== $_SESSION['id']) 
+        session_start();
+        if (!$proyecto || $proyecto->propietarioId !== $_SESSION['id'])
             header('Location: /404');
 
         $tareas = Tarea::belongsTo('proyectoId', $proyecto->id);
@@ -39,18 +40,18 @@ class TareaController
 
             $proyecto = Proyecto::where('url', $proyectoId);
 
-            
+
 
             if (!$proyecto || $proyecto->propietarioId !== $_SESSION['id']) {
                 $respuesta = [
                     'tipo' => 'error',
                     'mensaje' => 'Hubo un error al agregar la tarea'
-                ]; 
+                ];
                 echo json_encode($respuesta);
                 return;
-            
+
             }
- 
+
             //echo bien , instanciar y crear la tarea
             $tarea = new Tarea($_POST);
             $tarea->proyectoId = $proyecto->id;
@@ -61,8 +62,8 @@ class TareaController
                 'mensaje' => 'Tarea Creada correctamente',
                 'proyectoId' => $proyecto->id
             ];
-            echo json_encode($respuesta); 
-            
+            echo json_encode($respuesta);
+
 
         }
 
@@ -70,6 +71,35 @@ class TareaController
     public static function actualizar()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // validar ue el proyecto exista 
+            $proyecto = Proyecto::where('url', $_POST['proyectoId']);
+
+            session_start();
+            if (!$proyecto || $proyecto->propietarioId !== $_SESSION['id']) {
+                $respuesta = [
+                    'tipo' => 'error',
+                    'mensaje' => 'Hubo un error al actualizar la tarea'
+                ];
+                echo json_encode($respuesta);
+                return;
+
+            }
+
+            $tarea = new Tarea($_POST);
+            $tarea->proyectoId = $proyecto->id;
+
+            $resultado = $tarea->guardar();
+            if ($resultado) { 
+                $respuesta = [
+                    'tipo' => 'exito',
+                    'id' => $tarea->id,
+                    'proyectoId' => $proyecto->id,
+                    'mensaje' => 'Actualizado correctamente'
+                ];
+
+                echo json_encode(['respuesta' => $respuesta]);
+
+            }
 
         }
     }
