@@ -67,6 +67,9 @@
             btnEliminarTarea.classList.add('eliminar-tarea');
             btnEliminarTarea.dataset.idTarea = tarea.id;
             btnEliminarTarea.textContent = 'Eliminar';
+            btnEliminarTarea.ondblclick = function () {
+                confirmarEliminarTarea({ ...tarea });
+            }
 
             opcionesDiv.appendChild(btnEstadoTarea);
             opcionesDiv.appendChild(btnEliminarTarea);
@@ -252,25 +255,47 @@
             if (resultado.respuesta.tipo === 'exito') {
                 mostrarAlerta(
                     resultado.respuesta.mensaje,
-                    resultado.respuesta.tipo,document.querySelector('.contenedor-nueva-tarea'));
+                    resultado.respuesta.tipo, document.querySelector('.contenedor-nueva-tarea'));
 
-                   tareas = tareas.map(tareaMeroria => {
-                    if(tareaMeroria.id === id ){
+                tareas = tareas.map(tareaMeroria => {
+                    if (tareaMeroria.id === id) {
                         tareaMeroria.estado = estado;
-                    } 
-                    return tareaMeroria; 
-                   });
+                    }
+                    return tareaMeroria;
+                });
 
-                   mostrarTareas();
-                   
+                mostrarTareas();
+
             }
 
         } catch (error) {
             console.log(error);
 
         }
+    }
 
+    function confirmarEliminarTarea(tarea) {
+        Swal.fire({
+            title: "¿Eliminar tarea?",
+            showCancelButton: true,
+            confirmButtonText: "Si",
+            cancelButtonText: "No" 
+        }).then((result) => {
+           
+            if (result.isConfirmed){
+                eliminarTarea(tarea);
+            }
+        });
+    }
 
+    async function eliminarTarea(tarea){
+
+        const datos = new FormData();
+        try {
+            
+        } catch (error) {
+            
+        }
 
     }
 
