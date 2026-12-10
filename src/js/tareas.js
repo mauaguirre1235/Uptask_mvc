@@ -6,7 +6,9 @@
 
     // boton para mostrar el modar de agregar tarea
     const nuevaTareaBtn = document.querySelector('#agregar-tarea');
-    nuevaTareaBtn.addEventListener('click', mostrarFomulario);
+    nuevaTareaBtn.addEventListener('click', function(){
+        mostrarFomulario();
+    });  
 
     async function obtenerTareas() {
 
@@ -49,6 +51,11 @@
 
             const nombreTarea = document.createElement('P');
             nombreTarea.textContent = tarea.nombre;
+            nombreTarea.ondblclick = function(){
+                mostrarFomulario(editar = true, tarea); 
+            }
+
+
 
             const opcionesDiv = document.createElement('DIV');
             opcionesDiv.classList.add('opciones');
@@ -87,22 +94,27 @@
 
     }
 
-    function mostrarFomulario() {
+    function mostrarFomulario(editar = false, tarea = {}) {
         const modal = document.createElement('DIV');
-        modal.classList.add('modal');
+        modal.classList.add('modal'); 
         modal.innerHTML = `
         <form class="formulario nueva-tarea">
-                <legend>Añade una nueva tarea</legend>
+                <legend>${editar ? 'Editar Tarea ' : 'Añade una nueva tarea'}</legend>
                 <div class="campo">
                     <label>Tarea</label>
                     <input 
                     type="text"
                     name="tarea"
-                    placeholder="Añadir Tarea al Proyecto Actual"
-                    id="tarea" />
+                    placeholder="${tarea.nombre ? 'Editar la Tarea' : 'Añadir Tarea al Proyecto Actual'}"
+                    id="tarea"
+                    value="${tarea.nombre ? tarea.nombre : ''}"
+                     />
                 </div>
                 <div class="opciones">
-                    <input type="submit" class="submit-nueva-tarea" value="Añadir Tarea" />
+                    <input 
+                    type="submit"
+                    class="submit-nueva-tarea" 
+                    value="${tarea.nombre ? 'Guardar Cambios' : 'Añadir la tarea'}" />
                     <button type="button" class="cerrar-modal">Cancelar</button>
                 </div>
             </form>
@@ -227,11 +239,11 @@
 
         const nuevoEstado = tarea.estado === "1" ? "0" : "1";
         tarea.estado = nuevoEstado;
-        actuaizarTarea(tarea);
+        actualizarTarea(tarea);
 
     }
 
-    async function actuaizarTarea(tarea) {
+    async function actualizarTarea(tarea) {
         const { estado, id, nombre, proyectoId } = tarea;
 
         const datos = new FormData();
