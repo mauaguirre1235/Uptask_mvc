@@ -52,8 +52,8 @@
             const nombreTarea = document.createElement('P');
             nombreTarea.textContent = tarea.nombre;
             nombreTarea.ondblclick = function () {
-                mostrarFomulario(editar = true, {...tarea});
-            } 
+                mostrarFomulario(editar = true, { ...tarea });
+            }
 
 
 
@@ -146,16 +146,16 @@
                     mostrarAlerta('El nombre de la tarea es Obligatorio', 'error',
                         document.querySelector('.formulario legend'));
                     return;
-                } 
+                }
 
-                if(editar) { 
+                if (editar) {
                     tarea.nombre = nombreTarea;
                     actualizarTarea(tarea);
-                } else  {
+                } else {
                     agregarTarea(tarea);
                 }
 
-                
+
             }
         })
 
@@ -270,13 +270,22 @@
             const resultado = await respuesta.json();
 
             if (resultado.respuesta.tipo === 'exito') {
-                mostrarAlerta(
+                Swal.fire(
                     resultado.respuesta.mensaje,
-                    resultado.respuesta.tipo, document.querySelector('.contenedor-nueva-tarea'));
+                    resultado.respuesta.mensaje,
+                    'success'
+                );
+
+                const modal = document.querySelector('.modal');
+                if (modal) {
+                    modal.remove();
+
+                }
 
                 tareas = tareas.map(tareaMeroria => {
                     if (tareaMeroria.id === id) {
                         tareaMeroria.estado = estado;
+                        tareaMeroria.nombre = nombre;
                     }
                     return tareaMeroria;
                 });
