@@ -6,9 +6,9 @@
 
     // boton para mostrar el modar de agregar tarea
     const nuevaTareaBtn = document.querySelector('#agregar-tarea');
-    nuevaTareaBtn.addEventListener('click', function(){
+    nuevaTareaBtn.addEventListener('click', function () {
         mostrarFomulario();
-    });  
+    });
 
     async function obtenerTareas() {
 
@@ -51,9 +51,9 @@
 
             const nombreTarea = document.createElement('P');
             nombreTarea.textContent = tarea.nombre;
-            nombreTarea.ondblclick = function(){
-                mostrarFomulario(editar = true, tarea); 
-            }
+            nombreTarea.ondblclick = function () {
+                mostrarFomulario(editar = true, {...tarea});
+            } 
 
 
 
@@ -96,7 +96,7 @@
 
     function mostrarFomulario(editar = false, tarea = {}) {
         const modal = document.createElement('DIV');
-        modal.classList.add('modal'); 
+        modal.classList.add('modal');
         modal.innerHTML = `
         <form class="formulario nueva-tarea">
                 <legend>${editar ? 'Editar Tarea ' : 'Añade una nueva tarea'}</legend>
@@ -138,27 +138,31 @@
 
             }
             if (e.target.classList.contains('submit-nueva-tarea')) {
-                submitFormularioNuevaTarea();
 
+                const nombreTarea = document.querySelector('#tarea').value.trim();
 
+                if (nombreTarea === '') {
+                    // mostrar una alerta de error
+                    mostrarAlerta('El nombre de la tarea es Obligatorio', 'error',
+                        document.querySelector('.formulario legend'));
+                    return;
+                } 
+
+                if(editar) { 
+                    tarea.nombre = nombreTarea;
+                    actualizarTarea(tarea);
+                } else  {
+                    agregarTarea(tarea);
+                }
+
+                
             }
         })
 
         document.querySelector('.dashboard').appendChild(modal);
     }
 
-    function submitFormularioNuevaTarea() {
-        const tarea = document.querySelector('#tarea').value.trim();
 
-        if (tarea === '') {
-            // mostrar una alerta de error
-            mostrarAlerta('El nombre de la tarea es Obligatorio', 'error',
-                document.querySelector('.formulario legend'));
-            return;
-        } else {
-            agregarTarea(tarea);
-        }
-    }
 
     // Muestra un mensaje de interfaz
     function mostrarAlerta(mensaje, tipo, referencia) {
@@ -244,6 +248,7 @@
     }
 
     async function actualizarTarea(tarea) {
+
         const { estado, id, nombre, proyectoId } = tarea;
 
         const datos = new FormData();
@@ -335,7 +340,7 @@
                 mostrarTareas();
             }
 
-            
+
         } catch (error) {
 
         }
