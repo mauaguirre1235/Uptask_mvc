@@ -3,7 +3,7 @@
 
     <div class="menu">
         <img id="mobile-menu" src="build/img/menu.svg" alt="imagen menu">
-    </div>
+    </div> 
 </div>
 
 <div class="barra">
